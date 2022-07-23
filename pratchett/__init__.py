@@ -2,6 +2,8 @@ __version__ = '0.1.0'
 
 import networkx as nx
 import enum
+import pygraphviz
+import networkx.drawing.nx_agraph
 
 
 class Strength(enum.Enum):
@@ -103,13 +105,17 @@ def load_connections():
 
 
 def draw(graph):
-    pass
+    dot = "pratchett.dot"
+    networkx.drawing.nx_agraph.write_dot(graph, dot)
+    pgv = pygraphviz.AGraph(filename=dot)
+    pgv.draw('pratchett.svg', prog="dot")
 
 
 def main():
     graph = load_series()
     graph = nx.compose(graph, load_singletons())
     graph = nx.compose(graph, load_connections())
+    draw(graph)
 
 
 if __name__ == "__main__":
