@@ -101,6 +101,7 @@ def load_connections():
     edge(graph, "The Hogfather", "The Science of Discworld", Strength.RECOMMENDED)
     edge(graph, "Men at Arms", "The Last Hero", Strength.REQUIRED)
     edge(graph, "The Light Fantastic", "The Last Hero", Strength.REQUIRED)
+    edge(graph, "Jingo", "The Last Hero", Strength.RECOMMENDED)
     return graph
 
 
@@ -115,6 +116,7 @@ def main():
     graph = load_series()
     graph = nx.compose(graph, load_singletons())
     graph = nx.compose(graph, load_connections())
+    assert graph.number_of_nodes() == 46
     draw(graph)
 
 
