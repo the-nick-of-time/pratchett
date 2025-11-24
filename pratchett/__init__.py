@@ -7,9 +7,9 @@ import networkx.drawing.nx_agraph
 
 
 class Strength(enum.Enum):
-    REQUIRED = 'required'
-    RECOMMENDED = 'recommended'
-    OPTIONAL = 'optional'
+    REQUIRED = 'solid'
+    RECOMMENDED = 'dashed'
+    OPTIONAL = 'dotted'
 
 
 def series(*books):
@@ -21,7 +21,7 @@ def series(*books):
 
 
 def edge(graph: nx.Graph, a, b, strength: Strength):
-    graph.add_edge(a, b, strength=strength)
+    graph.add_edge(a, b, style=strength.value)
 
 
 def load_series():
@@ -92,6 +92,8 @@ def load_connections():
     edge(graph, "Thud!", "Where's My Cow?",  Strength.REQUIRED)
     edge(graph, "The Truth", "Going Postal", Strength.RECOMMENDED)
     edge(graph, "The Light Fantastic", "Moving Pictures", Strength.RECOMMENDED)
+    edge(graph, "Reaper Man", "Thief of Time", Strength.RECOMMENDED)
+    edge(graph, "The Last Continent", "The Hogfather", Strength.RECOMMENDED)
     edge(graph, "Thief of Time", "Night Watch", Strength.REQUIRED)
     edge(graph, "Thief of Time", "Small Gods", Strength.OPTIONAL)
     edge(graph, "Small Gods", "Carpe Jugulum", Strength.OPTIONAL)
